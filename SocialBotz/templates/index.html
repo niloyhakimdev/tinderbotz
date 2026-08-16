@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialBotz — All-in-One Social Media Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+        <div class="logo-text">
+          <h2>Social<span>Botz</span></h2>
+          <p>Multi-Platform Engine</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">
+          <i class="fa-solid fa-gauge-high"></i> Dashboard
+        </button>
+        <button class="nav-item" data-tab="campaign">
+          <i class="fa-solid fa-paper-plane"></i> Quick Publisher
+        </button>
+        <button class="nav-item" data-tab="book">
+          <i class="fa-solid fa-book-bookmark"></i> Caption Book 📖
+        </button>
+        <button class="nav-item" data-tab="engager">
+          <i class="fa-solid fa-heart"></i> Auto-Engager
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <i class="fa-solid fa-sliders"></i> Persona & Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="persona-badge">
+          <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+          <div class="info">
+            <span class="p-name" id="badge-persona-name">Amelia</span>
+            <span class="p-snap" id="badge-persona-snap">👻 amelia99x</span>
+          </div>
+        </div>
+        <div class="status-indicator">
+          <span class="dot" id="system-status-dot"></span>
+          <span class="status-text" id="system-status-text">System Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header Bar -->
+      <header class="top-bar">
+        <div class="page-title">
+          <h1 id="current-tab-title">Dashboard Overview</h1>
+          <p id="current-tab-desc">Monitor live stats, scheduled posts, and background automation tasks.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-secondary" id="btn-open-login-browser" title="Opens Chrome with Twitter, Instagram & Reddit tabs so you log in once forever">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Login Browser
+          </button>
+          <button class="btn btn-primary" id="btn-quick-post-top">
+            <i class="fa-solid fa-plus"></i> New Campaign
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-content active" id="tab-dashboard">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-cyan"><i class="fa-solid fa-share-nodes"></i></div>
+            <div class="stat-data">
+              <span class="stat-label">Published Posts</span>
+              <h3 id="stat-posts">0</h3>
+            </div>
+            <span class="stat-badge badge-cyan"><i class="fa-solid fa-arrow-trend-up"></i> Live</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-rose"><i class="fa-solid fa-heart"></i></div>
+            <div class="stat-data">
+              <span class="stat-label">Likes Distributed</span>
+              <h3 id="stat-likes">0</h3>
+            </div>
+            <span class="stat-badge badge-rose">Outreach</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-violet"><i class="fa-solid fa-user-plus"></i></div>
+            <div class="stat-data">
+              <span class="stat-label">Accounts Followed</span>
+              <h3 id="stat-follows">0</h3>
+            </div>
+            <span class="stat-badge badge-violet">Growth</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-emerald"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-data">
+              <span class="stat-label">Campaigns Run</span>
+              <h3 id="stat-campaigns">0</h3>
+            </div>
+            <span class="stat-badge badge-emerald">Active</span>
+          </div>
+        </div>
+
+        <!-- Platform Status Row -->
+        <div class="grid-2-col">
+          <div class="panel platform-status-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-network-wired"></i> Connected Platforms</h3>
+              <button class="btn btn-sm btn-secondary" id="btn-login-shortcut"><i class="fa-solid fa-key"></i> Log In All</button>
+            </div>
+            <div class="platform-list">
+              <div class="platform-item">
+                <div class="p-brand"><i class="fa-brands fa-x-twitter"></i> <span>X (Twitter)</span></div>
+                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Unified Session</span>
+              </div>
+              <div class="platform-item">
+                <div class="p-brand"><i class="fa-brands fa-instagram"></i> <span>Instagram</span></div>
+                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Unified Session</span>
+              </div>
+              <div class="platform-item">
+                <div class="p-brand"><i class="fa-brands fa-reddit-alien"></i> <span>Reddit</span></div>
+                <span class="badge badge-success"><i class="fa-solid fa-check"></i> Unified Session</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel quick-actions-panel">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-wand-magic-sparkles"></i> One-Click Actions</h3>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="action-card" id="btn-quick-like-all">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div class="action-info">
+                  <h4>Auto-Like All Platforms</h4>
+                  <p>Likes 15 recent USA hashtag posts</p>
+                </div>
+              </button>
+
+              <button class="action-card" id="btn-goto-publisher">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <div class="action-info">
+                  <h4>Broadcast New Photo</h4>
+                  <p>AI Analyzed Seductive Post</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Terminal Console -->
+        <div class="panel console-panel">
+          <div class="panel-header">
+            <div class="console-title">
+              <i class="fa-solid fa-terminal"></i>
+              <h3>Real-Time Live Automation Terminal</h3>
+            </div>
+            <div class="console-actions">
+              <span class="live-pulse"></span> Live Output
+              <button class="btn btn-sm btn-ghost" id="btn-clear-logs"><i class="fa-solid fa-trash-can"></i> Clear</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="live-terminal">
+            <div class="log-line text-muted">[System] SocialBotz Multi-Platform Engine initialized. Ready to execute campaigns.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CAMPAIGN PUBLISHER -->
+      <section class="tab-content" id="tab-campaign">
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-pen-nib"></i> Broadcast New Post</h3>
+            <p>Upload a photo to automatically analyze its mood and generate high-converting Snapchat captions.</p>
+          </div>
+
+          <form id="form-campaign">
+            <!-- Platform Selector -->
+            <div class="form-group">
+              <label class="form-label">Select Platforms to Post:</label>
+              <div class="platform-checkboxes">
+                <label class="platform-toggle checked">
+                  <input type="checkbox" name="platform" value="twitter" checked>
+                  <i class="fa-brands fa-x-twitter"></i> X (Twitter)
+                </label>
+
+                <label class="platform-toggle checked">
+                  <input type="checkbox" name="platform" value="instagram" checked>
+                  <i class="fa-brands fa-instagram"></i> Instagram
+                </label>
+
+                <label class="platform-toggle checked">
+                  <input type="checkbox" name="platform" value="reddit" checked>
+                  <i class="fa-brands fa-reddit-alien"></i> Reddit
+                </label>
+              </div>
+            </div>
+
+            <!-- Image Upload Area -->
+            <div class="form-group">
+              <label class="form-label">Attach Photo / Media:</label>
+              <div class="dropzone" id="image-dropzone">
+                <input type="file" id="campaign-image" accept="image/*" style="display:none;">
+                <div class="dz-content" id="dz-preview-placeholder">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <h4>Click or Drag & Drop Photo Here</h4>
+                  <p>✨ Automatically triggers AI Photo Mood & Caption Analyzer</p>
+                </div>
+                <div class="dz-preview" id="dz-preview-container" style="display:none;">
+                  <img id="dz-img-preview" src="" alt="Preview">
+                  <div class="dz-preview-actions">
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-re-analyze-ai"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Re-Analyze Photo</button>
+                    <button type="button" class="btn btn-sm btn-danger" id="btn-remove-img"><i class="fa-solid fa-xmark"></i> Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Suggested Dynamic Captions Area -->
+            <div class="form-group" id="ai-suggestions-group" style="display:none;">
+              <div class="ai-box">
+                <div class="ai-header">
+                  <div class="ai-title"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Detected Photo Mood:</span> <strong id="ai-detected-mood-badge">Analyzing...</strong></div>
+                  <span class="ai-hint">Click any suggestion below to auto-fill caption & Reddit title</span>
+                </div>
+                <div class="ai-chips-list" id="ai-chips-container">
+                  <!-- Dynamically populated suggestions -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Reddit Title (Shows when Reddit is checked) -->
+            <div class="form-group" id="group-reddit-title">
+              <label class="form-label">Reddit Post Title / Subreddit Title:</label>
+              <input type="text" id="campaign-reddit-title" class="form-control" placeholder="e.g. 21 [F4M] Bored in bed alone tonight, who's keeping me company? 🙈">
+            </div>
+
+            <!-- Caption / Text Area -->
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label">Post Caption & Message:</label>
+                <div class="template-dropdown">
+                  <button type="button" class="btn btn-sm btn-secondary" id="btn-toggle-templates">
+                    <i class="fa-solid fa-sparkles"></i> Templates
+                  </button>
+                  <div class="template-list" id="template-menu">
+                    <!-- Templates dynamically loaded -->
+                  </div>
+                </div>
+              </div>
+              <textarea id="campaign-text" class="form-control" rows="4" placeholder="Write or select your post caption (includes your Snapchat CTA)..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-campaign">
+                <i class="fa-solid fa-paper-plane"></i> Publish Campaign Everywhere
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2.5: CAPTION BOOK & HOOKS LIBRARY -->
+      <section class="tab-content" id="tab-book">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3><i class="fa-solid fa-book-sparkles"></i> Comprehensive Caption & Hooks Book</h3>
+              <p>Explore categorized high-converting templates. Click any template to instantly load it into the Quick Publisher!</p>
+            </div>
+            <div class="caption-cat-filters" id="book-category-buttons">
+              <!-- Category Filter Buttons -->
+            </div>
+          </div>
+
+          <div class="caption-book-grid" id="caption-book-container">
+            <!-- Dynamically loaded cards -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUTO-ENGAGER -->
+      <section class="tab-content" id="tab-engager">
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-heart-circle-bolt"></i> Targeted Hashtag Auto-Engager</h3>
+            <p>Automatically browse live USA hashtags on X (Twitter) & Instagram, liking posts to drive profile views.</p>
+          </div>
+
+          <div class="engager-grid">
+            <div class="engager-card">
+              <div class="card-icon"><i class="fa-brands fa-x-twitter"></i></div>
+              <h4>Twitter / X Auto-Liker</h4>
+              <p>Searches target hashtags and likes live posts from USA users.</p>
+              <div class="tag-list" id="twitter-tags-preview">
+                <span class="tag">#SnapchatAdd</span>
+                <span class="tag">#LADating</span>
+                <span class="tag">#BoredAtNight</span>
+              </div>
+              <button class="btn btn-primary w-100 mt-3" id="btn-run-twitter-liker">
+                <i class="fa-solid fa-play"></i> Start Twitter Liker
+              </button>
+            </div>
+
+            <div class="engager-card">
+              <div class="card-icon icon-ig"><i class="fa-brands fa-instagram"></i></div>
+              <h4>Instagram Auto-Liker</h4>
+              <p>Explores recent tag posts on Instagram and gives likes with human delays.</p>
+              <div class="tag-list" id="ig-tags-preview">
+                <span class="tag">#snapchatadd</span>
+                <span class="tag">#addmeonsnap</span>
+                <span class="tag">#latenightvibes</span>
+              </div>
+              <button class="btn btn-primary w-100 mt-3" id="btn-run-ig-liker">
+                <i class="fa-solid fa-play"></i> Start Instagram Liker
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & PERSONA -->
+      <section class="tab-content" id="tab-settings">
+        <div class="panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-user-gear"></i> Persona & Outreach Settings</h3>
+            <p>Configure persona details, target Snapchat username, and automation safety limits.</p>
+          </div>
+
+          <form id="form-settings">
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label class="form-label">Persona Display Name:</label>
+                <input type="text" id="setting-name" class="form-control" value="Amelia">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Snapchat Username (CTA):</label>
+                <input type="text" id="setting-snap" class="form-control" value="amelia99x">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Target City / Location:</label>
+                <input type="text" id="setting-city" class="form-control" value="Los Angeles, CA">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Age:</label>
+                <input type="number" id="setting-age" class="form-control" value="21">
+              </div>
+            </div>
+
+            <div class="form-divider"></div>
+            <h4><i class="fa-solid fa-shield-halved"></i> Safety & Delay Settings (Anti-Ban)</h4>
+
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label class="form-label">Min Delay between actions (seconds):</label>
+                <input type="number" step="0.5" id="setting-min-delay" class="form-control" value="3.0">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Max Delay between actions (seconds):</label>
+                <input type="number" step="0.5" id="setting-max-delay" class="form-control" value="7.0">
+              </div>
+            </div>
+
+            <div class="form-actions mt-4">
+              <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

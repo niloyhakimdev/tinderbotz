@@ -1,0 +1,40 @@
+{
+  "persona": {
+    "name": "Amelia",
+    "snapchat_username": "amelia99x",
+    "telegram_username": "",
+    "city": "Los Angeles, CA",
+    "age": 21
+  },
+  "platforms": {
+    "twitter": {
+      "enabled": true,
+      "auto_like": true,
+      "auto_follow": false,
+      "likes_per_session": 15,
+      "target_hashtags": ["#SnapchatAdd", "#LADating", "#BoredAtNight", "#SnapFriends", "#SingleInLA"]
+    },
+    "instagram": {
+      "enabled": true,
+      "auto_like": true,
+      "auto_follow": false,
+      "likes_per_session": 15,
+      "target_hashtags": ["#snapchatadd", "#addmeonsnap", "#latenightvibes", "#mirrorselfie"]
+    },
+    "reddit": {
+      "enabled": true,
+      "target_subreddits": ["SnapchatAdd", "r4r", "MakeNewFriendsHere", "LAR4R", "Snapchat"]
+    }
+  },
+  "delays": {
+    "min_action_delay": 3.0,
+    "max_action_delay": 7.0
+  },
+  "caption_templates": [
+    "bored in bed alone tonight ✨ who's keeping me company? add my snap 👻: {snap}",
+    "LA nights get lonely sometimes 🌴 looking for someone fun to chat with… snap 👻: {snap}",
+    "looking for someone spontaneous to stay up late with 🙈 hmu on snap: {snap} 🍒🥂",
+    "send me your best pickup line on snap 🙈 best one gets a reply! 👻: {snap}",
+    "who’s awake right now? keeping it active on snap tonight 🌙✨ add me 👻: {snap}"
+  ]
+}
